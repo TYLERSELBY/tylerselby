@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1217">
+<title>Wildflower · PEX Thermal Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#0e141a;--surface:#151c22;--surface2:#1b242b;--border:#273139;--ink:#e7eae9;--sub:#a0acb5;--quiet:#71808b;--accent:#c5e4a4;--blue:#86bcdf;--sun:#efc48a;--orange:#f1a076;--good:#b1d5ae;--red:#e2a19b;--radius:15px; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1.45;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button{color:inherit}a{color:var(--blue)}.shell{margin:0 auto;max-width:1820px;padding:24px clamp(18px,3vw,48px) 60px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{font-size:10px;letter-spacing:.19em;color:var(--accent);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}.brand i{width:22px;height:22px;border:2px solid var(--accent);border-radius:50%;display:inline-block;position:relative}.brand i:after{content:"";position:absolute;width:9px;height:9px;right:-4px;top:5px;border-radius:50%;background:var(--accent)}h1{font-weight:530;letter-spacing:-.045em;font-size:clamp(29px,3.8vw,54px);line-height:1.05;margin:10px 0}h2{font-size:16px;letter-spacing:-.02em;font-weight:600;margin:0}.sub{color:var(--sub);font-size:13px}.header-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.tiny{font-size:11px;color:var(--quiet)}.dot{width:6px;height:6px;display:inline-block;border-radius:50%;background:#819cad;margin-right:7px}.dot.live{background:#a7d9a1}.ghostbtn{background:transparent;color:var(--sub);border:0;padding:7px 0;font-size:12px}.ghostbtn:hover{color:var(--ink)}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;background:#222e34;padding:5px 10px;color:#c6d5d6;font-size:11px}
+.weather-ribbon{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;margin-top:25px;background:var(--border);overflow:hidden;border-radius:12px}.day{min-width:0;border:0;background:#171f26;padding:13px 14px 14px;text-align:left;position:relative;display:flex;flex-direction:column;gap:2px}.day:hover{background:#243039}.day.selected{background:#2a383c}.day.selected:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent)}.day .date{font-weight:650;font-size:13px}.day .temp{font-size:23px;letter-spacing:-.03em;line-height:1.25;margin-top:3px}.day .temp span{font-weight:400;font-size:14px;color:var(--quiet);padding-left:6px}.day .desc{font-size:11px;color:var(--sub);min-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.day .daylight{font-size:10px;color:#a9baa8;white-space:nowrap}.forecast-strip{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 22px;color:var(--quiet);font-size:11px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:24px}.work{min-width:0}.side{min-width:0}.section{padding:0;margin:0 0 24px}.section+.section{border-top:1px solid #253038;padding-top:20px}.section-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.label-uppercase{text-transform:uppercase;letter-spacing:.14em;color:var(--quiet);font-weight:650;font-size:10px}.right{text-align:right}.sfc{display:flex;align-items:baseline;gap:6px}.sfc strong{font-size:23px;letter-spacing:-.035em;font-weight:600}.sfc em{font-size:11px;color:var(--sub);font-style:normal}
+.mapframe{background:#080d14;border-radius:13px;overflow:hidden;position:relative}.mapframe canvas{display:block;width:100%;height:auto;min-height:195px;touch-action:manipulation}.mapframe .maphint{position:absolute;left:13px;bottom:10px;font-size:10px;color:#87949f;pointer-events:none}.mapbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:9px 0 16px;flex-wrap:wrap}.scale{display:flex;gap:8px;align-items:center;color:var(--quiet);font-size:11px}.scale-strip{width:105px;height:8px;border-radius:5px;background:linear-gradient(90deg,#151324,#38304e,#8b3659,#db6b47,#f4b74f,#fcf2ae)}.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:15px 0 10px}.metric{padding:8px 10px 7px 0;min-width:0}.metric:not(:first-child){padding-left:15px;border-left:1px solid #2b363c}.metric .n{font-size:clamp(18px,2vw,26px);font-weight:550;letter-spacing:-.04em;white-space:nowrap}.metric .lbl{font-size:11px;color:var(--quiet);margin-bottom:3px}.metric .unit{font-size:11px;color:var(--sub);font-weight:400;letter-spacing:0}.resultbar{display:flex;gap:11px;align-items:center;justify-content:space-between;padding:13px 15px;background:#1b2428;border-radius:12px;flex-wrap:wrap}.resultbar .grade{font-size:13px;font-weight:600}.resultbar .detail{font-size:11px;color:var(--sub);max-width:700px}
+.timeline-block{padding:5px 0 12px}.range-heading{display:flex;justify-content:space-between;gap:8px;align-items:flex-end;margin:9px 0 8px}.range-title{font-size:13px;font-weight:600}.range-value{font-size:14px;font-weight:650;letter-spacing:-.02em;color:var(--accent)}input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;width:100%;margin:9px 0;cursor:pointer;height:18px}input[type=range]::-webkit-slider-runnable-track{height:4px;background:#46535d;border-radius:5px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--accent);border-radius:50%;margin-top:-7px;border:3px solid #192026}input[type=range]::-moz-range-track{height:4px;background:#46535d;border-radius:5px}input[type=range]::-moz-range-thumb{width:14px;height:14px;background:var(--accent);border-radius:50%;border:3px solid #192026}.timebelt{height:17px;display:flex;gap:1px;overflow:hidden;border-radius:4px;margin-top:10px}.beltday{display:flex;flex:1;gap:0}.beltday span{height:100%}.belt-dark{background:#263038}.belt-light{background:#53604c}.ticklabels{display:flex;justify-content:space-between;color:#819099;font-size:10px;margin-top:1px}.slidernote{font-size:11px;color:var(--sub);line-height:1.5}.runhead{display:flex;align-items:center;gap:14px}.runhead .play{width:28px;height:28px;border:0;border-radius:50%;background:#2b383e;color:var(--accent);font-size:12px}.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chartbox{min-width:0;background:#151e24;padding:13px;border-radius:11px}.chartbox .legend{display:flex;gap:13px;font-size:10px;color:var(--sub);flex-wrap:wrap;margin:6px 0}.legend .lg{display:flex;align-items:center;gap:5px}.legend .swatch{width:12px;height:2px;background:var(--color)}.chartbox canvas{width:100%;height:148px;display:block}.riskline{margin:12px 0 0;color:var(--sub);font-size:11px}.riskline strong{color:#f2cf9d;font-weight:500}
+.sidebar-head{padding-bottom:10px;display:flex;align-items:center;justify-content:space-between}.strategy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tab{padding:9px 4px;background:#232d33;border:0;border-radius:8px;font-size:11px;color:#a8b5ba}.tab[aria-pressed=true]{color:#eaf3de;background:#3a5146}.tab:hover{color:var(--ink)}.sidebar-controls{display:grid;gap:11px;margin-top:16px}.control{display:grid;grid-template-columns:1fr 68px;gap:5px 11px;align-items:center}.control label{color:#bac5c8;font-size:12px}.control output{text-align:right;color:var(--ink);font-weight:550}.control input[type=range]{grid-column:1/3;margin:0 0 2px;height:13px}.control input[type=range]::-webkit-slider-thumb{width:15px;height:15px;margin-top:-5.5px}.ctrlhint{grid-column:1/3;color:#75838b;font-size:10px;margin-top:-5px}.setheading{margin-top:20px;color:#a6b4b9;font-size:11px;font-weight:650;letter-spacing:.075em;text-transform:uppercase}.dropdown{width:100%;margin-top:6px;border:0;background:#28343b;border-radius:8px;padding:10px;color:#e4e9e8}.note{font-size:10px;line-height:1.6;color:#83929d;margin-top:8px}.listloops{display:grid;gap:8px;margin-top:11px}.looprow{display:grid;grid-template-columns:56px minmax(0,1fr) 59px;gap:9px;align-items:center;font-size:11px;color:#c3cccb}.looprow .bar{height:5px;background:#2c383f;border-radius:3px;overflow:hidden}.looprow .bar>i{display:block;height:100%;background:var(--accent);border-radius:3px}.looprow small{font-size:10px;color:var(--quiet);text-align:right}.bottom{font-size:11px;color:#81929a;padding-top:15px;border-top:1px solid #28343b;line-height:1.65}.details{margin-top:14px}.details summary{cursor:pointer;color:var(--sub);font-weight:550;font-size:12px}.double{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{font-size:10px;color:var(--quiet);display:block;margin:5px 0}.field input{background:#273238;border:0;border-radius:6px;color:var(--ink);padding:9px 8px;width:100%;font-size:12px}.mapchecks{display:inline-flex;align-items:center;gap:7px;color:var(--sub);font-size:11px}.mapchecks input{accent-color:#b5d4a1}.forecast-warn{color:#e2ba9c}.copylink{border:0;background:#26343a;border-radius:7px;padding:7px 12px;color:#bfdbc1;font-size:11px}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 292px;gap:16px}.shell{padding:20px 21px 60px}.charts{gap:10px}.metric:not(:first-child){padding-left:9px}.weather-ribbon .day{padding:11px 9px}}
+@media(max-width:800px){.layout{display:block}.side{border-top:1px solid #27343d;padding-top:20px;margin-top:21px}.sidebar-controls{grid-template-columns:repeat(2,1fr);gap:11px 18px}.control{grid-template-columns:1fr 55px}.weather-ribbon{margin-top:18px}.day .temp{font-size:20px}.shell{padding:18px 14px 50px}.metrics{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:580px){h1{font-size:36px}.top{gap:8px}.header-meta{justify-content:flex-start}.weather-ribbon{overflow-x:auto;grid-template-columns:repeat(5,128px)}.day .temp{font-size:20px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:15px}.metric{padding-left:0!important;border:0!important}.charts{grid-template-columns:1fr}.sidebar-controls{grid-template-columns:1fr 1fr}.control label{font-size:11px}.tab{font-size:10px}.mapframe canvas{min-height:0}.range-value{font-size:12px}.resultbar{gap:5px}.section-title{flex-wrap:wrap}.forecast-strip{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div><div class="brand"><i></i> WILDFLOWER / FIELD LAB</div><h1>Find the tubing.</h1><div class="sub">Weather-aware thermal planning for embedded ½-inch PEX · 4-inch slab · 250-ft loops</div></div><div class="header-meta"><span class="pill" id="locName">Blue Springs, Missouri</span><button class="ghostbtn" id="refreshWeather" title="Fetch the latest hourly weather">↻ Refresh weather</button><span class="tiny" id="sourceBadge"><span class="dot"></span>Forecast snapshot</span></div></header>
+<div class="weather-ribbon" id="weatherDays" aria-label="Five day forecast. Select a day to set test start time."></div>
+<div class="forecast-strip"><div id="forecastDescription">Five days of hourly forecast, solar information and a saved fallback.</div><div id="forecastTimestamp">Forecast snapshot 18 Nov 2026</div></div>
+<div class="layout"><main class="work">
+<section class="section" aria-label="Simulated thermal plan">
+<div class="section-title"><div><div class="label-uppercase">SIMULATED FLIR SURFACE VIEW</div><h2 id="mapDate">Wednesday Nov 18 · 10:45 AM</h2><div class="sub" id="mapSub">Predicted concrete surface contrast, not a camera image.</div></div><div class="right"><div class="label-uppercase">TIME INTO TEST</div><div class="sfc"><strong id="elapsedTop">45</strong><em>min</em></div></div></div>
+<div class="mapframe"><canvas id="heatMap" width="1100" height="430" role="img" aria-label="Simulated surface temperature pattern of each 250 foot PEX loop"></canvas><div class="maphint">Each panel represents one 250-ft serpentine loop · pipe layout schematic</div></div>
+<div class="mapbar"><div class="scale"><span>Contrast scale</span><span class="scale-strip"></span><span id="scaleText">0 → +6°F</span></div><label class="mapchecks"><input id="showTrace" type="checkbox"> Show underlying PEX route</label><label class="mapchecks">Scale <select id="spanSelect" class="dropdown" style="width:auto;margin:0;padding:5px 7px"><option value="3">3°F</option><option value="6" selected>6°F</option><option value="10">10°F</option><option value="20">20°F</option></select></label></div>
+<div class="metrics"><div class="metric"><div class="lbl">Bucket</div><div class="n" id="vBucket">—<span class="unit">°F</span></div></div><div class="metric"><div class="lbl">PEX supply</div><div class="n" id="vSupply">—<span class="unit">°F</span></div></div><div class="metric"><div class="lbl">PEX return</div><div class="n" id="vReturn">—<span class="unit">°F</span></div></div><div class="metric"><div class="lbl">Surface contrast</div><div class="n" id="vContrast">—<span class="unit">°F</span></div></div><div class="metric"><div class="lbl">Ambient air</div><div class="n" id="vAmbient">—<span class="unit">°F</span></div></div></div>
+<div class="resultbar"><div><div class="grade" id="visibilityHeading">Forecasting visibility...</div><div class="detail" id="visibilityDescription">Values represent a simplified energy-balance and thermal-diffusion model.</div></div><div class="pill" id="visibleLoops">— / 5 loops</div></div>
+</section>
+<section class="section" aria-label="Start time and elapsed time controls">
+<div class="label-uppercase">WHEN TO START THE TEST</div><div class="timeline-block"><div class="range-heading"><div class="range-title" id="startDisplay">Wednesday, Nov 18 · 10:00 AM</div><div class="range-value" id="startWeather">51°F · intermittent clouds</div></div><input aria-label="Choose test start date and time from the next five days" id="startSlider" type="range" min="0" max="475" value="40" step="1"><div class="timebelt" id="daylightBelt"></div><div class="ticklabels" id="daysTicks"><span>Wed 18</span><span>Thu 19</span><span>Fri 20</span><span>Sat 21</span><span>Sun 22</span></div><div class="slidernote" id="solarDescription">Solar conditions at the test start.</div></div>
+<div class="label-uppercase">MOVE THROUGH THE EXPERIMENT</div><div class="timeline-block"><div class="range-heading"><div class="runhead"><button class="play" id="playBtn" aria-label="Play simulated test" title="Play or pause">▶</button><div class="range-title">Test duration</div></div><div class="range-value" id="elapsedDisplay">45 minutes</div></div><input aria-label="Move forward or backward through simulated test" id="elapsedSlider" type="range" min="0" max="240" value="45" step="1"><div class="ticklabels"><span>Start</span><span>1 hr</span><span>2 hr</span><span>3 hr</span><span>4 hr</span></div></div>
+</section>
+<section class="section"><div class="section-title"><div><div class="label-uppercase">THERMAL RESPONSE</div><h2>Water and surface temperatures</h2></div><div class="tiny">Calculated every 20 seconds · preview points every minute</div></div><div class="charts"><div class="chartbox"><h2>Circulating water <span class="tiny">°F</span></h2><div class="legend"><span class="lg"><i class="swatch" style="--color:#f0ae7a"></i>Bucket</span><span class="lg"><i class="swatch" style="--color:#b5dca0"></i>Supply</span><span class="lg"><i class="swatch" style="--color:#80afd1"></i>Return</span><span class="lg"><i class="swatch" style="--color:#60737b"></i>Ambient</span></div><canvas id="waterChart" width="560" height="200" aria-label="Simulated water temperatures over test time"></canvas></div><div class="chartbox"><h2>Loop visibility <span class="tiny">°F contrast</span></h2><div class="legend"><span class="lg"><i class="swatch" style="--color:#cfde9f"></i>Best loop</span><span class="lg"><i class="swatch" style="--color:#eb9c78"></i>Weakest loop</span><span class="lg"><i class="swatch" style="--color:#8796a3"></i>Target</span></div><canvas id="contrastChart" width="560" height="200" aria-label="Predicted surface thermal contrast over time"></canvas></div></div><div class="riskline" id="conditionsInfo">Model begins with all water and concrete at the forecast ambient temperature, as requested.</div></section>
+<section class="section"><div class="section-title"><div><div class="label-uppercase">INDIVIDUAL LOOPS</div><h2>Readiness to trace</h2></div><span class="tiny">Based on weakest sampled section along each loop</span></div><div id="loopReadings" class="listloops"></div></section>
+</main><aside class="side"><div class="sidebar-head"><div><div class="label-uppercase">SYSTEM PARAMETERS</div><h2>Change the experiment</h2></div><button class="ghostbtn" id="resetBtn">Reset</button></div>
+<div class="setheading" style="margin-top:10px">Circulation configuration</div><div class="strategy" id="strategy"><button class="tab" data-mode="single" aria-pressed="true">1 loop</button><button class="tab" data-mode="parallel" aria-pressed="false">Parallel</button><button class="tab" data-mode="sequential" aria-pressed="false">Sequential</button><button class="tab" data-mode="pair" aria-pressed="false">Rotate pairs</button><button class="tab" data-mode="series" aria-pressed="false">Series</button></div>
+<div class="sidebar-controls" id="controlPanel">
+<div class="control"><label for="heater">Heater output</label><output id="heaterOut">1500 W</output><input id="heater" type="range" min="600" max="1500" step="100" value="1500"></div>
+<div class="control"><label for="bucket">Bucket water volume</label><output id="bucketOut">3.0 gal</output><input id="bucket" type="range" min="2" max="10" step="0.5" value="3"></div>
+<div class="control"><label for="nloops">Number of loops</label><output id="nloopsOut">5</output><input id="nloops" type="range" min="1" max="5" step="1" value="5"></div>
+<div class="control" id="activeRow"><label for="active">Loops in parallel</label><output id="activeOut">2</output><input id="active" type="range" min="1" max="5" step="1" value="2"></div>
+<div class="control"><label for="flow">Total measured / assumed flow</label><output id="flowOut">1.5 GPM</output><input id="flow" type="range" min="0.3" max="4" step="0.1" value="1.5"><div class="ctrlhint">Manual value—not Milwaukee's 8 GPM free-flow rating</div></div>
+<div class="control"><label for="cover">Cover over PEX top</label><output id="coverOut">1.5 in</output><input id="cover" type="range" min="1" max="2" step="0.1" value="1.5"></div>
+<div class="control"><label for="spacing">PEX on-center spacing</label><output id="spacingOut">10.5 in</output><input id="spacing" type="range" min="9" max="12" step="0.5" value="10.5"></div>
+<div class="control"><label for="slab">Concrete thickness</label><output id="slabOut">4.0 in</output><input id="slab" type="range" min="3.5" max="6" step="0.5" value="4"></div>
+<div class="control"><label for="preheat">Preheat before pumping</label><output id="preheatOut">0 min</output><input id="preheat" type="range" min="0" max="30" step="5" value="0"></div>
+<div class="control" id="dwellRow"><label for="dwell">Minutes per loop / group</label><output id="dwellOut">25 min</output><input id="dwell" type="range" min="10" max="90" step="5" value="25"></div>
+<div class="control"><label for="threshold">Required FLIR contrast</label><output id="thresholdOut">1.5°F</output><input id="threshold" type="range" min="0.5" max="4" step="0.25" value="1.5"></div>
+</div>
+<div class="setheading">Weather & solar exposure</div><select id="exposure" aria-label="Slab solar exposure" class="dropdown"><option value="0.03">Fully shaded</option><option value="0.35">Partly shaded</option><option value="1" selected>Direct sun, when present</option></select><div class="note">Slab exposure affects predicted surface temperature. Direct sun may create misleading thermal patterns even when the model shows a strong tube contrast.</div>
+<details class="details"><summary>Advanced calibration and site settings</summary>
+<div class="sidebar-controls"><div class="control"><label for="conductance">Water-to-concrete coupling</label><output id="conductanceOut">2.2 W/m·K</output><input id="conductance" type="range" min="0.7" max="4" step="0.1" value="2.2"></div>
+<div class="control"><label for="bucketLoss">Bucket losses</label><output id="bucketLossOut">3.0 W/K</output><input id="bucketLoss" type="range" min="0.3" max="12" step="0.3" value="3"></div>
+<div class="control"><label for="maxTemp">Heater thermostat</label><output id="maxTempOut">110°F</output><input id="maxTemp" type="range" min="85" max="120" step="5" value="110"></div>
+<div class="control"><label for="windFactor">Wind exposure factor</label><output id="windFactorOut">1.0×</output><input id="windFactor" type="range" min="0" max="2" step="0.1" value="1"></div>
+<div class="control"><label for="bottom">Subslab insulation</label><output id="bottomOut">R-20</output><input id="bottom" type="range" min="0" max="20" step="5" value="20"></div>
+</div><div class="double"><div class="field"><label for="latitude">Latitude</label><input id="latitude" inputmode="decimal" type="number" value="39.017" step="0.001"></div><div class="field"><label for="longitude">Longitude</label><input id="longitude" inputmode="decimal" type="number" value="-94.282" step="0.001"></div></div><div class="note">Coordinates affect the next live forecast refresh. The fallback snapshot remains Blue Springs, MO.</div></details>
+<div class="bottom"><strong style="color:#b6c5c8">Model limitations</strong><p>This is a planning model, not a calibrated thermography prediction. It includes water/bucket energy storage, 8 water sections per 250-ft loop, and 2D concrete diffusion per section. Actual PEX flow, wetness, wind, slab thermal history and localized sunlight can change the results substantially.</p><p>Use a suitable outdoor-rated water pump and a GFCI-protected heater with independent high-temperature and low-water protection. Milwaukee's M18 2771-20 transfer pump is specified for indoor use, not exposed weather.</p><p>Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> when available; saved five-day hourly forecast otherwise. Solar times calculated by forecast service or archived local schedule.</p></div></aside></div>
+</div>
+<script id="initialData" type="application/json">{"days":[{"date":"2026-11-18","temp":[47,46,45,45,44,43,42,42,42,46,51,56,59,62,64,65,63,61,58,56,54,55,53,52],"cloud":[0.35,0.25,0.25,0.2,0.2,0.2,0.2,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.35,0.2,0.2,0.15,0.15,0.15,0.15],"wind":[7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7],"rain":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"high":65,"low":45,"summary":"Clouds and breaks of sun","sunrise":"07:04","sunset":"17:01"},{"date":"2026-11-19","temp":[52,50,49,48,48,47,47,46,45,50,55,59,62,65,68,67,64,62,59,56,54,53,53,52],"cloud":[0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.15,0.18,0.18,0.18,0.18,0.18,0.18,0.18,0.18,0.18,0.15,0.1,0.05,0.05,0.05,0.05,0.05],"wind":[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"rain":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"high":68,"low":49,"summary":"Partly sunny and warm","sunrise":"07:05","sunset":"17:00"},{"date":"2026-11-20","temp":[52,52,51,51,51,50,50,50,49,53,58,62,64,67,69,70,68,66,63,61,59,59,58,57],"cloud":[0,0,0.05,0.15,0.15,0.15,0.15,0.15,0.15,0.18,0.18,0.18,0.18,0.18,0.18,0.18,0.18,0.18,0.15,0.55,0.55,0.55,0.55,0.55],"wind":[10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10],"rain":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],"high":70,"low":54,"summary":"Partly sunny, breezy","sunrise":"07:06","sunset":"17:00"},{"date":"2026-11-21","temp":[56,56,55,54,54,55,55,54,54,56,59,62,64,65,65,65,63,60,58,56,54,53,51,50],"cloud":[0.5,0.95,0.95,0.95,0.95,0.95,0.95,0.35,0.35,0.85,0.85,1,1,1,1,1,1,1,1,1,1,0.9,0.9,1],"wind":[9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9],"rain":[0,0,0,0,0,0,1,3,3,3,5,5,6,7,7,7,6,6,9,49,51,56,42,57],"high":65,"low":39,"summary":"Cloudy, rain late","sunrise":"07:07","sunset":"16:59"},{"date":"2026-11-22","temp":[49,47,45,42,42,41,40,40,39,40,43,46,49,51,53,52,51,49,47,44,42,41,40,38],"cloud":[0.8,0.35,0.55,0.15,0.15,0.15,0.15,0.15,0,0,0,0,0,0,0,0,0,0.05,0.05,0.05,0.05,0.05,0.05,0.05],"wind":[6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6],"rain":[47,10,10,10,10,10,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"high":53,"low":33,"summary":"Sunny and cooler","sunrise":"07:08","sunset":"16:58"}],"kind":"snapshot","location":"Blue Springs, MO","updated":"2026-11-18 02:53 CST","reference":"Hourly weather forecast snapshot obtained November 18, 2026; solar and winds estimated when live API unavailable."}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), lerp=(a,b,t)=>a+(b-a)*t;
+const FtoC=f=>(f-32)*5/9,CtoF=c=>c*9/5+32, num=(v,d=1)=>(Number.isFinite(v)?Number(v).toFixed(d):'—');
+let forecast=JSON.parse($('initialData').textContent), simulation=null, playTimer=null, recomputeTimer=null;
+const defaults={heater:1500,bucket:3,nloops:5,active:2,flow:1.5,cover:1.5,spacing:10.5,slab:4,preheat:0,dwell:25,threshold:1.5,conductance:2.2,bucketLoss:3,maxTemp:110,windFactor:1,bottom:20};
+let mode='single';
+let current={...defaults};
+function clock(h){const hh=((Math.floor(h)%24)+24)%24,mm=Math.round((h-Math.floor(h))*60);return `${(hh%12)||12}:${String(mm).padStart(2,'0')} ${hh<12?'AM':'PM'}`;}
+function shortDay(s){const d=new Date(s+'T12:00:00Z');return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+d.getUTCDate();}
+function longDay(s){const d=new Date(s+'T12:00:00Z');return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getUTCDay()]+', '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+' '+d.getUTCDate();}
+function parseTime(s){const a=s.split(':');return Number(a[0])+Number(a[1])/60;}
+function stateDate(startQ,offsetM=0){const totalMinutes=startQ*15+offsetM, day=Math.floor(totalMinutes/1440), hr=(totalMinutes-day*1440)/60;return {day,hr,date:forecast.days[clamp(day,0,forecast.days.length-1)].date};}
+function sampleWeather(totalMin){let h=clamp(totalMin/60,0,forecast.days.length*24-1.000001), i=Math.floor(h),frac=h-i;const obs=(n)=>{const d=Math.floor(n/24), hour=n%24,day=forecast.days[clamp(d,0,4)];return {temp:day.temp[hour],cloud:day.cloud[hour],wind:day.wind[hour],rain:day.rain[hour]}};const a=obs(i), b=obs(Math.min(i+1,forecast.days.length*24-1));
+let temp=lerp(a.temp,b.temp,frac), cloud=lerp(a.cloud,b.cloud,frac),wind=lerp(a.wind,b.wind,frac),rain=lerp(a.rain,b.rain,frac);
+const dayIdx=clamp(Math.floor(totalMin/1440),0,4), hToday=totalMin/60-24*dayIdx,daily=forecast.days[dayIdx];let sun=0;
+if(typeof daily.solar==='object' && daily.solar){const hr=Math.floor(clamp(hToday,0,23)),solar0=daily.solar[hr],solar1=daily.solar[Math.min(23,hr+1)];sun=lerp(solar0,solar1,clamp(hToday-hr,0,1));}
+else{const sunrise=parseTime(daily.sunrise),sunset=parseTime(daily.sunset),phase=(hToday-sunrise)/(sunset-sunrise);sun=(phase>0 && phase<1)?Math.max(0,480*Math.sin(Math.PI*phase)*(1-.84*cloud)):0;}
+const daylight=hToday>=parseTime(daily.sunrise)&&hToday<parseTime(daily.sunset);
+return {temp,cloud,wind,rain,sun,daylight,sunrise:daily.sunrise,sunset:daily.sunset};}
+function initForecastUI(){const days=$('weatherDays');days.innerHTML='';const belts=$('daylightBelt');belts.innerHTML='';const ticks=$('daysTicks');ticks.innerHTML='';const st=+ $('startSlider').value;
+forecast.days.forEach((d,idx)=>{const day=document.createElement('button');day.className='day'+(Math.floor(st/96)===idx?' selected':'');day.type='button';day.innerHTML=`<div class="date">${shortDay(d.date)}</div><div class="temp">${d.high}°<span>${d.low}°</span></div><div class="desc">${d.summary}</div><div class="daylight">☀ ${d.sunrise}–${d.sunset}</div>`;day.onclick=()=>{$('startSlider').value=idx*96+40;onStartChanged();};days.appendChild(day);
+const belt=document.createElement('div');belt.className='beltday';const rise=parseTime(d.sunrise)/24,set=parseTime(d.sunset)/24;for(const [cls,width] of [['belt-dark',rise],['belt-light',set-rise],['belt-dark',1-set]]){const span=document.createElement('span');span.className=cls;span.style.flex=String(width);belt.appendChild(span)}belts.appendChild(belt);
+const tick=document.createElement('span');tick.textContent=shortDay(d.date);ticks.appendChild(tick);});
+$('sourceBadge').innerHTML='<span class="dot'+(forecast.kind==='live'?' live':'')+'"></span>'+(forecast.kind==='live'?'Live hourly forecast':'Saved forecast snapshot');$('forecastTimestamp').textContent=(forecast.kind==='live'?'Updated from Open-Meteo':'Weather snapshot · '+forecast.updated);
+$('forecastDescription').textContent=forecast.kind==='live'?'Hourly temperature, clouds, wind, radiation and precipitation; local sunrise and sunset.':'Actual forecast temperature and sky; fallback wind and solar intensity are estimated.';
+}
+function getSettings(){const s={...current,mode,exposure:+$('exposure').value,startQ:+$('startSlider').value};return s;}
+function scheduleSimulation(){clearTimeout(recomputeTimer);recomputeTimer=setTimeout(()=>{try{simulation=simulate(getSettings());renderAll()}catch(e){console.error(e);$('visibilityDescription').textContent='The thermal calculation encountered an error: '+e.message}},90)}
+function onStartChanged(){initForecastUI();renderDateState();scheduleSimulation()}
+function renderDateState(){const idx=+$('startSlider').value, t=stateDate(idx), w=sampleWeather(idx*15),now=stateDate(idx,+$('elapsedSlider').value);
+$('startDisplay').textContent=longDay(t.date)+' · '+clock(t.hr);$('startWeather').textContent=`${num(w.temp,0)}°F · ${Math.round(w.cloud*100)}% clouds`;
+$('mapDate').textContent=longDay(now.date)+' · '+clock(now.hr);$('elapsedTop').textContent=$('elapsedSlider').value;$('elapsedDisplay').textContent=$('elapsedSlider').value+' minutes';
+$('solarDescription').textContent=`Sun ${w.sunrise}–${w.sunset} CST · ${w.daylight?'Daylight':'After dark'} · ${Math.round(w.sun)} W/m² estimated/forecast solar irradiance · ${num(w.wind,0)} mph wind · ${num(w.rain,0)}% rain chance`;
+}
+// Physics model: per-loop pipe water tank cascade + 2D finite-volume concrete cross-sections.
+function simulate(s){
+ const dt=20, steps=240*60/dt,nx=17,nz=11,segs=8,n=Math.round(s.nloops), N=nx*nz, dx=s.spacing*.0254/nx,dz=s.slab*.0254/nz, L=250*.3048/segs;
+ const rhoCp=2.0e6,k=1.4,rWater=998,cp=4180, volPipePerSegment=2.30*3.78541/1000/segs;
+ const capWater=volPipePerSegment*rWater*cp,capBucket=s.bucket*3.78541/1000*rWater*cp,capCell=rhoCp*dx*dz*L;
+ const xmid=Math.floor(nx/2),depth=clamp(Math.floor((s.cover+0.3125)*.0254/dz),1,nz-2),exposure=s.exposure;
+ const T0=FtoC(sampleWeather(s.startQ*15).temp), section=[];
+ for(let i=0;i<n;i++){const ary=[];for(let z=0;z<segs;z++)ary.push({tw:T0,c:new Float32Array(N).fill(T0),b:new Float32Array(N),source:0});section.push(ary)}
+ let bucket=T0,supply=T0,ret=T0,energyWh=0;
+ const snapshots=[], maxGamma=0.60;
+ for(let step=0;step<=steps;step++){
+  let timeM=step*dt/60, w=sampleWeather(s.startQ*15+timeM), tair=FtoC(w.temp),totalGPM=s.flow;
+  const active=[];let pumpOn=timeM>=s.preheat;
+  const elapsedActive=timeM-s.preheat;
+  if(pumpOn){if(s.mode==='single')active.push(0);
+   else if(s.mode==='parallel')for(let i=0;i<Math.min(n,s.active);i++)active.push(i);
+   else if(s.mode==='series')for(let i=0;i<n;i++)active.push(i);
+   else if(s.mode==='sequential'){const idx=Math.floor(elapsedActive/s.dwell);if(idx<n)active.push(idx)}
+   else if(s.mode==='pair'){const idx=Math.floor(elapsedActive/s.dwell)*2;for(let i=idx;i<Math.min(idx+2,n);i++)active.push(i)}
+  }
+  if(active.length===0)pumpOn=false;
+  const returnWeighted=active.length?(s.mode==='series'?section[active[active.length-1]][segs-1].tw:active.reduce((sum,i)=>sum+section[i][segs-1].tw,0)/active.length):bucket;
+  ret=returnWeighted;
+  supply=bucket;
+  if(step%3===0){const lo=[],contrasts=[],surfaceProfiles=[];
+   for(let i=0;i<n;i++){
+     let min=Infinity,mean=0,peak=-Infinity,sample=[];
+     for(let j=0;j<segs;j++){
+       const c=section[i][j].c;
+       const ctr=CtoF(c[xmid]),edge=CtoF(0.5*(c[0]+c[nx-1]));
+       const co=ctr-edge;min=Math.min(min,co);mean+=co/segs;peak=Math.max(peak,co);
+       sample.push({center:ctr,edge,delta:co});
+     }
+     contrasts.push({min,mean,peak,active:active.includes(i)});surfaceProfiles.push(sample);lo.push(section[i][segs-1].tw);
+   }
+   const positive=contrasts.map(x=>x.min), max=Math.max(...positive), min=Math.min(...positive);
+   snapshots.push({min:timeM,bucket:CtoF(bucket),supply:CtoF(supply),ret:CtoF(ret),air:w.temp,solar:w.sun,wind:w.wind,rain:w.rain,cloud:w.cloud,active:[...active],contrasts,surfaceProfiles,peak:max,weak:min,visible:contrasts.filter(x=>x.min>=s.threshold).length,energyWh});
+  }
+  if(step===steps)break;
+  // Save each segment's old water temperature so heat cannot travel instantaneously to the last segment.
+  const previousWater=section.map(loop=>loop.map(sec=>sec.tw));
+  // Update the pipe water and heat injection into concrete. All loops retain stagnating water when off.
+  for(let i=0;i<n;i++)for(let j=0;j<segs;j++){
+   const sec=section[i][j],c=sec.c,Tnear=c[depth*nx+xmid], old=sec.tw;
+   const flow=active.includes(i)?(s.mode==='series'||s.mode==='single'||s.mode==='sequential'?totalGPM:totalGPM/active.length):0;
+   const mdot=flow*3.78541/1000/60*rWater, adv=mdot*cp, UA=s.conductance*L;
+   let upstream;
+   if(j===0){if(s.mode==='series'&&i>0)upstream=previousWater[i-1][segs-1];else upstream=bucket;}
+   else upstream=previousWater[i][j-1];
+   const eq=(adv*upstream+UA*Tnear)/(adv+UA);const next=eq+(old-eq)*Math.exp(-(adv+UA)*dt/capWater);
+   const Q=UA*((next+old)*.5-Tnear);
+   sec.tw=next;
+   const d=Q*dt/capCell, ix=xmid,iz=depth;
+   // Spatial injection avoids a singular pipe node; pipe coupling incorporates wall resistance.
+   c[iz*nx+ix]+=0.44*d;
+   c[(iz-1)*nx+ix]+=0.14*d;c[(iz+1)*nx+ix]+=0.14*d;
+   c[iz*nx+ix-1]+=0.14*d;c[iz*nx+ix+1]+=0.14*d;
+  }
+  // Conduction of concrete section, 2D. Side boundaries are symmetry planes between adjacent tubes.
+  const alpha=k/rhoCp, ax=alpha*dt/(dx*dx),az=alpha*dt/(dz*dz);
+  const solarAbs=.52*exposure*w.sun, conv=6.0+1.15*w.wind*s.windFactor,rad=3.5, skyT=tair-6*(1-w.cloud),bottomU=(s.bottom>0?5.678/s.bottom:5.5);
+  for(let i=0;i<n;i++)for(let j=0;j<segs;j++){
+    const sec=section[i][j],c=sec.c,b=sec.b;
+    for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){
+      const p=iz*nx+ix,v=c[p],l=c[iz*nx+Math.max(0,ix-1)],r=c[iz*nx+Math.min(nx-1,ix+1)],up=c[Math.max(0,iz-1)*nx+ix],down=c[Math.min(nz-1,iz+1)*nx+ix];
+      let newV=v+ax*(l+r-2*v)+az*(up+down-2*v);
+      if(iz===0)newV+=dt*(solarAbs-conv*(v-tair)-rad*(v-skyT))/(rhoCp*dz);
+      if(iz===nz-1)newV+=dt*bottomU*(T0-v)/(rhoCp*dz);
+      b[p]=newV;
+    }
+    sec.c=sec.b;sec.b=c;
+  }
+  // Mixed bucket. Return from last water section, with finite bucket capacity.
+  let mdotSum=0,heatMix=0;
+  if(pumpOn){for(const i of active){const mdot=s.flow*3.78541/1000/60*rWater/(s.mode==='series'?1:active.length);if(s.mode==='series'&&i!==n-1)continue;mdotSum+=mdot;heatMix+=mdot*cp*section[i][segs-1].tw;}}
+  const windLoss=s.bucketLoss*(1+0.055*w.wind*s.windFactor),solarBucket=.04*exposure*w.sun;
+  const heaterActive=(pumpOn||timeM<s.preheat) && CtoF(bucket)<s.maxTemp;
+  const watts=heaterActive?s.heater:0;
+  bucket=(bucket+(dt/capBucket)*(watts+solarBucket+windLoss*tair+heatMix))/(1+(dt/capBucket)*(windLoss+mdotSum*cp));
+  if(bucket<FtoC(-10))bucket=FtoC(-10);
+  energyWh+=watts*dt/3600;
+ }
+ return {snapshots,settings:s,initialF:CtoF(T0),dx,dz};
+}
+function frameAt(){const t=+$('elapsedSlider').value, idx=clamp(t,0,simulation.snapshots.length-1);return simulation.snapshots[idx]}
+function renderAll(){if(!simulation)return;renderDateState();renderNumbers();renderHeatMap();renderCharts();}
+function renderNumbers(){const f=frameAt(),s=simulation.settings;
+const metric=(id,val,suffix='°F')=>{$(id).innerHTML=`${num(val,1)}<span class="unit">${suffix}</span>`};metric('vBucket',f.bucket);metric('vSupply',f.supply);metric('vReturn',f.ret);metric('vContrast',Math.max(...f.contrasts.map(x=>x.mean)),'°F');metric('vAmbient',f.air);
+$('visibleLoops').textContent=f.visible+' / '+s.nloops+' loops';
+const ready=f.visible>0, strong=f.contrasts.some(x=>x.min>=s.threshold*2),sunCaution=f.solar>160&&s.exposure>0.5,rainCaution=f.rain>=35;
+$('visibilityHeading').textContent=ready?(strong?'Strong model contrast':'Potentially traceable'):'Below selected visibility threshold';
+$('visibilityHeading').style.color=ready?'#c4dda8':'#e8bcaa';
+let msg=`${f.visible} of ${s.nloops} loops exceed ${num(s.threshold,2)}°F along their full modeled length. Best minimum contrast: ${num(Math.max(...f.contrasts.map(x=>x.min)),2)}°F.`;
+if(sunCaution)msg+=' Direct sun may mask the tubing pattern.';
+if(rainCaution)msg+=' Rain/standing water may invalidate the surface estimate.';
+if(s.mode==='series')msg+=' Series flow is assumed, not verified against the pump pressure capacity.';
+$('visibilityDescription').textContent=msg;
+$('conditionsInfo').innerHTML=`<strong>At this point:</strong> ${Math.round(f.solar)} W/m² solar · ${num(f.wind,1)} mph wind · ${Math.round(f.cloud*100)}% cloud cover · ${Math.round(f.rain)}% precipitation chance. Model starts with water and concrete at ${num(simulation.initialF,0)}°F.`;
+$('loopReadings').innerHTML=f.contrasts.map((v,i)=>`<div class="looprow"><span>${v.active?'● ':''}Loop ${i+1}</span><div class="bar"><i style="width:${clamp(100*v.min/s.threshold,0,100)}%;background:${v.min>=s.threshold?'#b7d69f':v.min>0?'#d6a579':'#54626d'}"></i></div><small>${num(v.min,2)}°F</small></div>`).join('');
+$('mapSub').textContent=`${s.mode==='single'?'One active loop':s.mode==='parallel'?'Parallel branches':s.mode==='sequential'?'One loop after another':s.mode==='pair'?'Two loops per batch':'Series-connected loops'} · ${num(s.flow,1)} total GPM · ${num(f.energyWh/1000,2)} kWh electrical input`;
+}
+const palette=[[17,15,30],[45,28,64],[98,37,77],[172,53,68],[226,100,53],[248,177,75],[255,234,150]];
+function heatColor(t){const v=clamp(t,0,.999999)*(palette.length-1),i=Math.floor(v),f=v-i;return palette[i].map((c,n)=>Math.round(lerp(c,palette[i+1][n],f)))}
+function renderHeatMap(){
+ const cvs=$('heatMap'),f=frameAt(),s=simulation.settings,n=s.nloops,span=+$('spanSelect').value;
+ const visibleW=Math.max(285,Math.floor(cvs.getBoundingClientRect().width));
+ const compact=visibleW<780, cols=compact?2:n, rows=Math.ceil(n/cols);
+ const W=compact?visibleW:1100,H=compact?(rows*200+52):430;
+ // Drawing coordinates track CSS pixels on small devices rather than shrinking text from a desktop bitmap.
+ cvs.width=W;cvs.height=H;const ctx=cvs.getContext('2d');
+ const pad=compact?9:21,gap=compact?9:12,top=compact?45:51,bottom=compact?5:29;
+ const tileW=(W-pad*2-gap*(cols-1))/cols,tileH=compact?190:H-top-bottom;
+ ctx.fillStyle='#0b1018';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#8b9ba6';ctx.font=(compact?'10':'14')+'px sans-serif';ctx.fillText(compact?'SURFACE CONTRAST':'EXPECTED SURFACE CONTRAST',pad,compact?24:27);
+ if(!compact){ctx.font='12px sans-serif';ctx.textAlign='right';ctx.fillText('Contrast = pipe line minus between-line concrete',W-pad,27);ctx.textAlign='left';}
+ for(let i=0;i<n;i++){
+  const col=i%cols,row=Math.floor(i/cols),x0=pad+col*(tileW+gap),y0=top+row*(tileH+gap),w=tileW,h=tileH;
+  const profiles=f.surfaceProfiles[i],endPad=compact?10:16,usableW=w-endPad*2,rowN=10,ypad=compact?17:15,rowGap=(h-(compact?52:30))/(rowN-1),sd=Math.max(1.3,rowGap*(s.cover+.30)/s.spacing*.6);
+  ctx.fillStyle='#141b23';ctx.fillRect(x0,y0,w,h);
+  const iw=Math.max(1,Math.round(w)),ih=Math.max(1,Math.round(h)),img=ctx.createImageData(iw,ih);
+  for(let py=0;py<ih;py++)for(let px=0;px<iw;px++){
+   const vx=px, vy=py;let delta=0;
+   for(let r=0;r<rowN;r++){
+    const yy=ypad+r*rowGap, distance=Math.abs(vy-yy);if(distance>4.5*sd)continue;
+    const dir=(r%2===0)?1:0,ax=clamp((vx-endPad)/Math.max(1,usableW),0,1);
+    const pathPos=(r+(dir?ax:1-ax))/rowN;
+    const seg=clamp(Math.floor(pathPos*segsFixed),0,segsFixed-1);
+    delta+=Math.max(-1,profiles[seg].delta)*Math.exp(-0.5*(distance/sd)**2);
+   }
+   const color=heatColor(Math.max(0,delta)/span),o=(py*iw+px)*4;
+   img.data[o]=color[0];img.data[o+1]=color[1];img.data[o+2]=color[2];img.data[o+3]=255;
+  }
+  ctx.putImageData(img,x0,y0);
+  if($('showTrace').checked){ctx.strokeStyle='rgba(192,219,213,.42)';ctx.setLineDash([4,5]);ctx.lineWidth=1.4;ctx.beginPath();for(let r=0;r<rowN;r++){const yy=y0+ypad+r*rowGap,x1=x0+endPad,x2=x0+w-endPad;if(r%2===0){ctx.moveTo(x1,yy);ctx.lineTo(x2,yy)}else{ctx.moveTo(x2,yy);ctx.lineTo(x1,yy)}if(r<rowN-1){ctx.lineTo(r%2===0?x2:x1,yy+rowGap);}}ctx.stroke();ctx.setLineDash([]);}
+  ctx.fillStyle='#eef0ef';ctx.font='600 '+(compact?12:14)+'px sans-serif';ctx.fillText('LOOP '+(i+1),x0+8,y0+15);
+  ctx.fillStyle=f.contrasts[i].active?'#d4e6af':'#95a4b1';ctx.font=(compact?'10':'12')+'px sans-serif';ctx.fillText(f.contrasts[i].active?'● heating':'idle / cooling',x0+8,y0+29);
+  ctx.fillStyle=f.contrasts[i].min>=s.threshold?'#cce7a3':'#c4a0a0';ctx.font='600 '+(compact?14:16)+'px sans-serif';ctx.fillText((f.contrasts[i].min>=0?'+':'')+num(f.contrasts[i].min,2)+'°F',x0+8,y0+h-8);
+ }
+ $('scaleText').textContent='0 → +'+span+'°F';
+}
+const segsFixed=8;
+function chart(id,lines,maxYHint){const cvs=$(id),ctx=cvs.getContext('2d'),W=cvs.width,H=cvs.height,pad={l:37,r:10,t:11,b:25},pw=W-pad.l-pad.r,ph=H-pad.t-pad.b;
+ctx.clearRect(0,0,W,H);const ss=simulation.snapshots, values=lines.flatMap(x=>ss.map(f=>x.val(f))).filter(Number.isFinite);
+let ymin=Math.min(...values),ymax=Math.max(...values);if(maxYHint>0){ymin=Math.min(0,ymin);ymax=Math.max(ymax,maxYHint)}else{let m=(ymax-ymin)*.14+1;ymin-=m;ymax+=m;}if(ymax<=ymin)ymax=ymin+1;
+const py=v=>pad.t+(ymax-v)/(ymax-ymin)*ph,px=t=>pad.l+pw*t/240;
+ctx.font='12px sans-serif';ctx.strokeStyle='#304047';ctx.fillStyle='#7e8d98';ctx.lineWidth=1;
+for(let k=0;k<=4;k++){let v=lerp(ymin,ymax,k/4),y=py(v);ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();ctx.fillText(num(v,v<10?1:0),2,y+4)}
+for(let h=0;h<=4;h++)ctx.fillText(h+'h',px(h*60)-6,H-8);
+for(const line of lines){ctx.beginPath();ctx.strokeStyle=line.color;ctx.lineWidth=line.width||2.25;ctx.globalAlpha=line.alpha||1;ss.forEach((d,i)=>{const x=px(d.min),y=py(line.val(d));if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke()};ctx.globalAlpha=1;
+const now=+$('elapsedSlider').value,cross=px(now);ctx.strokeStyle='rgba(231,234,232,.75)';ctx.lineWidth=1;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(cross,pad.t);ctx.lineTo(cross,H-pad.b);ctx.stroke();ctx.setLineDash([]);
+}
+function renderCharts(){const s=simulation.settings;chart('waterChart',[{color:'#f0ae7a',val:f=>f.bucket},{color:'#b5dca0',val:f=>f.supply},{color:'#80afd1',val:f=>f.ret},{color:'#60737b',val:f=>f.air,width:1.25}]);chart('contrastChart',[{color:'#cfde9f',val:f=>f.peak},{color:'#eb9c78',val:f=>f.weak},{color:'#8796a3',val:f=>s.threshold,width:1.25}],s.threshold*2.2);}
+function updateParams(){for(const [k,value] of Object.entries(defaults)){const input=$(k),s=+input.value;current[k]=s;
+const formats={heater:' W',bucket:' gal',nloops:'',active:'',flow:' GPM',cover:' in',spacing:' in',slab:' in',preheat:' min',dwell:' min',threshold:'°F',conductance:' W/m·K',bucketLoss:' W/K',maxTemp:'°F',windFactor:'×',bottom:''};
+let val=['nloops','active','preheat','heater','dwell','bottom','maxTemp'].includes(k)?String(s):num(s,k==='threshold'?2:1);
+$(k+'Out').textContent=k==='bottom'?(s===0?'None':'R-'+s):val+formats[k];}
+$('active').max=current.nloops;$('activeRow').hidden=mode!=='parallel';$('dwellRow').hidden=!['sequential','pair'].includes(mode);
+for(const btn of document.querySelectorAll('#strategy .tab'))btn.setAttribute('aria-pressed',btn.dataset.mode===mode?'true':'false');
+scheduleSimulation();}
+for(const k of Object.keys(defaults))$(k).addEventListener('input',updateParams);
+for(const btn of document.querySelectorAll('#strategy .tab'))btn.addEventListener('click',()=>{mode=btn.dataset.mode;updateParams()});
+$('startSlider').addEventListener('input',onStartChanged);
+$('elapsedSlider').addEventListener('input',()=>{renderDateState();if(simulation){renderNumbers();renderHeatMap();renderCharts()}});
+$('showTrace').addEventListener('change',()=>simulation&&renderHeatMap());$('spanSelect').addEventListener('change',()=>simulation&&renderHeatMap());$('exposure').addEventListener('change',scheduleSimulation);
+$('resetBtn').addEventListener('click',()=>{mode='single';for(const [k,v] of Object.entries(defaults))$(k).value=v;$('exposure').value='1';$('startSlider').value=40;$('elapsedSlider').value=45;updateParams();onStartChanged()});
+$('playBtn').addEventListener('click',()=>{if(playTimer){clearInterval(playTimer);playTimer=null;$('playBtn').textContent='▶';return}if(+$('elapsedSlider').value>=240)$('elapsedSlider').value=0;$('playBtn').textContent='Ⅱ';playTimer=setInterval(()=>{const el=$('elapsedSlider');el.value=Math.min(240,+el.value+2);el.dispatchEvent(new Event('input'));if(+el.value>=240){clearInterval(playTimer);playTimer=null;$('playBtn').textContent='▶'}},130)});
+function forecastFromOpenMeteo(payload){if(!payload.hourly || !payload.daily || !payload.daily.time || payload.hourly.temperature_2m.length<120)throw Error('Forecast incomplete');
+const d=[];for(let day=0;day<5;day++){
+ const date=payload.daily.time[day];const temp=[],cloud=[],wind=[],rain=[],solar=[];
+ for(let h=0;h<24;h++){const q=day*24+h;temp.push(payload.hourly.temperature_2m[q]);cloud.push(payload.hourly.cloud_cover[q]/100);wind.push(payload.hourly.wind_speed_10m[q]);rain.push(payload.hourly.precipitation_probability[q]||0);solar.push(payload.hourly.shortwave_radiation[q]||0)}
+ const rainPeak=Math.max(...rain);let summary=rainPeak>=40?'Showers possible':(cloud.reduce((a,b)=>a+b,0)/24>.7?'Cloudy':(cloud.reduce((a,b)=>a+b,0)/24<.35?'Mostly clear':'Variable clouds'));
+ d.push({date,temp,cloud,wind,rain,solar,summary,high:Math.round(payload.daily.temperature_2m_max[day]),low:Math.round(payload.daily.temperature_2m_min[day]),sunrise:payload.daily.sunrise[day].slice(11,16),sunset:payload.daily.sunset[day].slice(11,16)})}
+ return {days:d,kind:'live',location:'Blue Springs area',updated:new Date().toLocaleString(),reference:'Open-Meteo hourly live forecast'};
+}
+async function refreshWeather(){const b=$('refreshWeather');b.textContent='↻ Loading forecast';b.disabled=true;
+try{const lat=parseFloat($('latitude').value),lon=parseFloat($('longitude').value);if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<-90||lat>90||lon<-180||lon>180)throw Error('Invalid site coordinates');
+const url=new URL('https://api.open-meteo.com/v1/forecast');url.search=new URLSearchParams({latitude:String(lat),longitude:String(lon),hourly:'temperature_2m,cloud_cover,wind_speed_10m,shortwave_radiation,precipitation_probability',daily:'sunrise,sunset,temperature_2m_max,temperature_2m_min',timezone:'America/Chicago',forecast_days:'5',temperature_unit:'fahrenheit',wind_speed_unit:'mph'}).toString();
+const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),9500);let payload;try{const r=await fetch(url,{signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error('Weather service returned '+r.status);payload=await r.json()}finally{clearTimeout(timeout)}
+forecast=forecastFromOpenMeteo(payload);$('locName').textContent=`${lat.toFixed(3)}°, ${lon.toFixed(3)}° · CST`;
+initForecastUI();renderDateState();scheduleSimulation();b.textContent='↻ Forecast refreshed';setTimeout(()=>b.textContent='↻ Refresh weather',2500);
+}catch(e){b.textContent='↻ Refresh weather';$('forecastTimestamp').textContent='Live refresh unavailable; saved snapshot remains loaded';$('forecastTimestamp').classList.add('forecast-warn');console.warn('Weather refresh unavailable',e)}finally{b.disabled=false}}
+$('refreshWeather').addEventListener('click',refreshWeather);window.addEventListener('resize',()=>simulation&&renderHeatMap());
+initForecastUI();renderDateState();updateParams();setTimeout(refreshWeather,500);
+</script>
+</body>
+</html>
